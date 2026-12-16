@@ -1,0 +1,20 @@
+=== mesheq
+viewer {"chunks":30,"faces":244359,"cutoutFaces":0,"oldMsPerChunk":65,"newMsPerChunk":15.1,"speedup":4.3,"mismatches":[],"nbad":0}
+lit    {"chunks":30,"faces":244359,"cutoutFaces":0,"oldMsPerChunk":54.7,"newMsPerChunk":11,"speedup":5,"mismatches":[],"nbad":0}
+all checks passed
+=== viewer
+all checks passed
+=== sv_core
+all checks passed
+=== sv_systems
+all checks passed
+=== sv_creative
+all checks passed
+=== sv_persist
+all checks passed
+=== sv_advanced
+all checks passed
+=== sv_feel
+all checks passed
+=== sv_look
+all checks passed

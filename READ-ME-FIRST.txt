@@ -1,0 +1,15 @@
+NITA After Hours - full package (16 December 2026)
+
+play-ready/     The game, ready to run. Needs Python 3.11+. Double-click Play.cmd (Windows)
+                or run: python server.py   then open http://127.0.0.1:8765
+source/         The complete source code (latest commit on main), with tests, build scripts,
+                world pipeline and docs. Build with: python build/build.py
+NIT-A-Simulator-history.bundle
+                The full git history. Restore with:
+                git clone NIT-A-Simulator-history.bundle NIT-A-Simulator
+HANDOVER.md     What exists, how it is built, how it was tested, and the known gaps.
+ROADMAP.md      The plan to finish the game (hosting, progression, shared Survival worlds,
+                events and seasons, social features, content) and the targets for 1.0.
+
+Online play, campus chat and the Tree of NITA need the Python server running on a machine
+that stays on. See HANDOVER.md "Known issues" and ROADMAP.md "Phase 0".

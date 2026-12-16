@@ -1,0 +1,1114 @@
+{
+ "label": "baseline2",
+ "gpu": "ANGLE (Intel, Intel(R) UHD Graphics (0x00008A56) Direct3D11 vs_5_0 ps_5_0, D3D11)",
+ "scenes": {
+  "viewer_stand": {
+   "frames": 108,
+   "meanMs": 58.2,
+   "fps": 17.2,
+   "p50": 11.9,
+   "p95": 72,
+   "p99": 1001.5,
+   "max": 3573.1,
+   "over33": 12,
+   "over50": 9,
+   "callsPerFrame": 75.1,
+   "trisPerFrame": 1298333,
+   "pointsPerFrame": 2625,
+   "cpuTaskMsPerFrame": 75.42,
+   "cpuScriptMsPerFrame": 56.42,
+   "gcLayoutRecalc": {
+    "layouts": 29,
+    "styleRecalcs": 166
+   },
+   "heapMB": 135.1,
+   "geometries": 167,
+   "textures": 31,
+   "programs": 21,
+   "sceneObjects": 272,
+   "visibleObjects": 212,
+   "chunks": 89,
+   "tiles": 6,
+   "tileMB": 30,
+   "top": [
+    {
+     "fn": "getProgramInfoLog",
+     "pct": 47.7
+    },
+    {
+     "fn": "(program)",
+     "pct": 15.8
+    },
+    {
+     "fn": "setDrawingBufferSize:5:390290@three.js",
+     "pct": 13.5
+    },
+    {
+     "fn": "(idle)",
+     "pct": 8
+    },
+    {
+     "fn": "(anon):5:259403@three.js",
+     "pct": 4.3
+    },
+    {
+     "fn": "loop:7356:13@",
+     "pct": 2.2
+    },
+    {
+     "fn": "f:1:64",
+     "pct": 1.3
+    },
+    {
+     "fn": "setFromBufferAttribute:5:39976@three.js",
+     "pct": 1.2
+    },
+    {
+     "fn": "drawElements",
+     "pct": 1
+    },
+    {
+     "fn": "getShaderInfoLog",
+     "pct": 0.9
+    },
+    {
+     "fn": "Ot:5:399452@three.js",
+     "pct": 0.5
+    },
+    {
+     "fn": "setValue:5:293652@three.js",
+     "pct": 0.4
+    },
+    {
+     "fn": "updateMatrixWorld:5:67001@three.js",
+     "pct": 0.4
+    },
+    {
+     "fn": "clear:5:391250@three.js",
+     "pct": 0.3
+    },
+    {
+     "fn": "intersectsObject:5:123434@three.js",
+     "pct": 0.3
+    },
+    {
+     "fn": "(anon):5:382330@three.js",
+     "pct": 0.3
+    },
+    {
+     "fn": "bt:5:334724@three.js",
+     "pct": 0.2
+    },
+    {
+     "fn": "customProgramCacheKey:5:75323@three.js",
+     "pct": 0.2
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 0.1
+    },
+    {
+     "fn": "multiplyMatrices:5:53500@three.js",
+     "pct": 0.1
+    },
+    {
+     "fn": "getProgramParameter",
+     "pct": 0.1
+    },
+    {
+     "fn": "i:5:376641@three.js",
+     "pct": 0.1
+    },
+    {
+     "fn": "shaderSource",
+     "pct": 0.1
+    },
+    {
+     "fn": "(anon):5:392021@three.js",
+     "pct": 0.1
+    },
+    {
+     "fn": "Mt:5:334676@three.js",
+     "pct": 0.1
+    }
+   ]
+  },
+  "viewer_rotate": {
+   "frames": 283,
+   "meanMs": 22.9,
+   "fps": 43.7,
+   "p50": 11.7,
+   "p95": 57.9,
+   "p99": 173.9,
+   "max": 1000.1,
+   "over33": 33,
+   "over50": 18,
+   "callsPerFrame": 75.7,
+   "trisPerFrame": 1181076,
+   "pointsPerFrame": 2674,
+   "cpuTaskMsPerFrame": 99.17,
+   "cpuScriptMsPerFrame": 63.62,
+   "gcLayoutRecalc": {
+    "layouts": 186,
+    "styleRecalcs": 1115
+   },
+   "heapMB": 176.4,
+   "geometries": 284,
+   "textures": 43,
+   "programs": 21,
+   "sceneObjects": 317,
+   "visibleObjects": 257,
+   "chunks": 112,
+   "tiles": 8,
+   "tileMB": 40,
+   "top": [
+    {
+     "fn": "(program)",
+     "pct": 23.7
+    },
+    {
+     "fn": "(anon):5:259403@three.js",
+     "pct": 19.6
+    },
+    {
+     "fn": "(idle)",
+     "pct": 11.7
+    },
+    {
+     "fn": "bufferData",
+     "pct": 5.6
+    },
+    {
+     "fn": "uniformMatrix4fv",
+     "pct": 5.5
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 5.3
+    },
+    {
+     "fn": "useProgram",
+     "pct": 5.2
+    },
+    {
+     "fn": "Dt:5:397781@three.js",
+     "pct": 2.5
+    },
+    {
+     "fn": "requestAnimationFrame",
+     "pct": 2
+    },
+    {
+     "fn": "updateMatrixWorld:5:67001@three.js",
+     "pct": 1.4
+    },
+    {
+     "fn": "multiplyMatrices:5:53500@three.js",
+     "pct": 1.2
+    },
+    {
+     "fn": "Ot:5:399452@three.js",
+     "pct": 1.1
+    },
+    {
+     "fn": "setup:5:259094@three.js",
+     "pct": 1.1
+    },
+    {
+     "fn": "(anon):5:392021@three.js",
+     "pct": 1
+    },
+    {
+     "fn": "loop:7356:13@",
+     "pct": 1
+    },
+    {
+     "fn": "update:5:124786@three.js",
+     "pct": 0.8
+    },
+    {
+     "fn": "zt:5:399663@three.js",
+     "pct": 0.8
+    },
+    {
+     "fn": "update:5:285730@three.js",
+     "pct": 0.5
+    },
+    {
+     "fn": "bindTexture",
+     "pct": 0.5
+    },
+    {
+     "fn": "renderBufferDirect:5:391933@three.js",
+     "pct": 0.5
+    },
+    {
+     "fn": "intersectsObject:5:123434@three.js",
+     "pct": 0.5
+    },
+    {
+     "fn": "uniform3f",
+     "pct": 0.4
+    },
+    {
+     "fn": "drawElements",
+     "pct": 0.4
+    },
+    {
+     "fn": "u:5:257965@three.js",
+     "pct": 0.4
+    },
+    {
+     "fn": "frontFace",
+     "pct": 0.3
+    }
+   ]
+  },
+  "sv_stand": {
+   "frames": 315,
+   "meanMs": 19.43,
+   "fps": 51.5,
+   "p50": 12.9,
+   "p95": 60.4,
+   "p99": 143.1,
+   "max": 187.5,
+   "over33": 38,
+   "over50": 18,
+   "callsPerFrame": 42.5,
+   "trisPerFrame": 504244,
+   "pointsPerFrame": 8157,
+   "cpuTaskMsPerFrame": 19.3,
+   "cpuScriptMsPerFrame": 10.12,
+   "gcLayoutRecalc": {
+    "layouts": 57,
+    "styleRecalcs": 339
+   },
+   "heapMB": 71.4,
+   "geometries": 134,
+   "textures": 43,
+   "programs": 24,
+   "sceneObjects": 160,
+   "visibleObjects": 102,
+   "chunks": 5,
+   "tiles": 7,
+   "tileMB": 35,
+   "top": [
+    {
+     "fn": "(program)",
+     "pct": 36.5
+    },
+    {
+     "fn": "(idle)",
+     "pct": 16
+    },
+    {
+     "fn": "copy:5:9543@three.js",
+     "pct": 4.5
+    },
+    {
+     "fn": "updateMatrixWorld:5:67001@three.js",
+     "pct": 3.9
+    },
+    {
+     "fn": "(garbage collector)",
+     "pct": 3.5
+    },
+    {
+     "fn": "renderBufferDirect:5:391933@three.js",
+     "pct": 3
+    },
+    {
+     "fn": "useProgram:5:336938@three.js",
+     "pct": 2.7
+    },
+    {
+     "fn": "(anon):1248:11@",
+     "pct": 2.3
+    },
+    {
+     "fn": "panelOpen:1478:18@",
+     "pct": 2.1
+    },
+    {
+     "fn": "Dt:5:397781@three.js",
+     "pct": 2
+    },
+    {
+     "fn": "drawArrays",
+     "pct": 2
+    },
+    {
+     "fn": "(anon)",
+     "pct": 1.4
+    },
+    {
+     "fn": "getB:1227:13@",
+     "pct": 1.3
+    },
+    {
+     "fn": "frame:7167:14@",
+     "pct": 1.2
+    },
+    {
+     "fn": "requestAnimationFrame",
+     "pct": 1
+    },
+    {
+     "fn": "drawElements",
+     "pct": 1
+    },
+    {
+     "fn": "(anon):1311:12@",
+     "pct": 1
+    },
+    {
+     "fn": "multiplyMatrices:5:53500@three.js",
+     "pct": 1
+    },
+    {
+     "fn": "fillVoid:7244:17@",
+     "pct": 1
+    },
+    {
+     "fn": "drawHud:6879:16@",
+     "pct": 0.8
+    },
+    {
+     "fn": "intersectsObject:5:123434@three.js",
+     "pct": 0.8
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 0.7
+    },
+    {
+     "fn": "updateMatrix:5:66888@three.js",
+     "pct": 0.7
+    },
+    {
+     "fn": "setValue:5:293652@three.js",
+     "pct": 0.7
+    },
+    {
+     "fn": "playerPhysics:5733:22@",
+     "pct": 0.6
+    }
+   ]
+  },
+  "sv_rotate": {
+   "frames": 342,
+   "meanMs": 17.59,
+   "fps": 56.8,
+   "p50": 14,
+   "p95": 43.9,
+   "p99": 100,
+   "max": 129.2,
+   "over33": 38,
+   "over50": 14,
+   "callsPerFrame": 59.4,
+   "trisPerFrame": 530754,
+   "pointsPerFrame": 9072,
+   "cpuTaskMsPerFrame": 44.33,
+   "cpuScriptMsPerFrame": 28.54,
+   "gcLayoutRecalc": {
+    "layouts": 156,
+    "styleRecalcs": 934
+   },
+   "heapMB": 83.4,
+   "geometries": 177,
+   "textures": 43,
+   "programs": 24,
+   "sceneObjects": 199,
+   "visibleObjects": 147,
+   "chunks": 19,
+   "tiles": 7,
+   "tileMB": 35,
+   "top": [
+    {
+     "fn": "(program)",
+     "pct": 26.9
+    },
+    {
+     "fn": "(idle)",
+     "pct": 18.4
+    },
+    {
+     "fn": "(anon):5:392021@three.js",
+     "pct": 7.7
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 4.8
+    },
+    {
+     "fn": "renderBufferDirect:5:391933@three.js",
+     "pct": 4
+    },
+    {
+     "fn": "Dt:5:397781@three.js",
+     "pct": 2.2
+    },
+    {
+     "fn": "zt:5:399663@three.js",
+     "pct": 2.1
+    },
+    {
+     "fn": "bindTexture",
+     "pct": 1.8
+    },
+    {
+     "fn": "multiplyMatrices:5:53500@three.js",
+     "pct": 1.5
+    },
+    {
+     "fn": "clear",
+     "pct": 1.5
+    },
+    {
+     "fn": "uniformMatrix4fv",
+     "pct": 1.5
+    },
+    {
+     "fn": "applySky:5571:17@",
+     "pct": 1.3
+    },
+    {
+     "fn": "frame:4437:15@",
+     "pct": 1.2
+    },
+    {
+     "fn": "updateMatrix:5:66888@three.js",
+     "pct": 1.2
+    },
+    {
+     "fn": "setFromMatrixPosition:5:24024@three.js",
+     "pct": 1.1
+    },
+    {
+     "fn": "drawElements",
+     "pct": 1.1
+    },
+    {
+     "fn": "bufferData",
+     "pct": 1.1
+    },
+    {
+     "fn": "fromWorkingColorSpace:5:26419@three.js",
+     "pct": 1
+    },
+    {
+     "fn": "setFromEuler:5:14107@three.js",
+     "pct": 1
+    },
+    {
+     "fn": "stepHand:6627:17@",
+     "pct": 0.9
+    },
+    {
+     "fn": "skyOpen:5410:16@",
+     "pct": 0.9
+    },
+    {
+     "fn": "frame:2846:15@",
+     "pct": 0.9
+    },
+    {
+     "fn": "updateMatrixWorld:5:67001@three.js",
+     "pct": 0.9
+    },
+    {
+     "fn": "requestAnimationFrame",
+     "pct": 0.9
+    },
+    {
+     "fn": "update:5:281439@three.js",
+     "pct": 0.8
+    }
+   ]
+  },
+  "sv_run": {
+   "frames": 394,
+   "meanMs": 25.63,
+   "fps": 39,
+   "p50": 17.5,
+   "p95": 73.3,
+   "p99": 211.4,
+   "max": 473.3,
+   "over33": 76,
+   "over50": 45,
+   "callsPerFrame": 68.1,
+   "trisPerFrame": 637317,
+   "pointsPerFrame": 9145,
+   "cpuTaskMsPerFrame": 39.61,
+   "cpuScriptMsPerFrame": 24.65,
+   "gcLayoutRecalc": {
+    "layouts": 185,
+    "styleRecalcs": 689
+   },
+   "heapMB": 75.9,
+   "geometries": 209,
+   "textures": 43,
+   "programs": 25,
+   "sceneObjects": 234,
+   "visibleObjects": 183,
+   "chunks": 39,
+   "tiles": 7,
+   "tileMB": 35,
+   "top": [
+    {
+     "fn": "(program)",
+     "pct": 30.5
+    },
+    {
+     "fn": "(idle)",
+     "pct": 14.7
+    },
+    {
+     "fn": "(anon):5:392021@three.js",
+     "pct": 3.6
+    },
+    {
+     "fn": "Us:5:287930@three.js",
+     "pct": 3.3
+    },
+    {
+     "fn": "(garbage collector)",
+     "pct": 3.2
+    },
+    {
+     "fn": "depthMask",
+     "pct": 2.6
+    },
+    {
+     "fn": "(anon)",
+     "pct": 2.2
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 1.7
+    },
+    {
+     "fn": "renderBufferDirect:5:391933@three.js",
+     "pct": 1.7
+    },
+    {
+     "fn": "updateMatrixWorld:5:67001@three.js",
+     "pct": 1.7
+    },
+    {
+     "fn": "boxesAt:5721:16@",
+     "pct": 1.5
+    },
+    {
+     "fn": "clear",
+     "pct": 1.5
+    },
+    {
+     "fn": "frame:7167:14@",
+     "pct": 1.5
+    },
+    {
+     "fn": "loop:7356:13@",
+     "pct": 1.4
+    },
+    {
+     "fn": "test:5:61716@three.js",
+     "pct": 1.3
+    },
+    {
+     "fn": "compose:5:57028@three.js",
+     "pct": 1.3
+    },
+    {
+     "fn": "getProgramInfoLog",
+     "pct": 1.1
+    },
+    {
+     "fn": "useProgram:5:336938@three.js",
+     "pct": 1.1
+    },
+    {
+     "fn": "setFromEuler:5:14107@three.js",
+     "pct": 1.1
+    },
+    {
+     "fn": "drawElements",
+     "pct": 1
+    },
+    {
+     "fn": "skyOpen:5410:16@",
+     "pct": 1
+    },
+    {
+     "fn": "uniform1f",
+     "pct": 1
+    },
+    {
+     "fn": "render:5:402717@three.js",
+     "pct": 0.9
+    },
+    {
+     "fn": "kb:4552:9@",
+     "pct": 0.8
+    },
+    {
+     "fn": "zt:5:399663@three.js",
+     "pct": 0.8
+    }
+   ]
+  },
+  "sv_edits": {
+   "frames": 388,
+   "meanMs": 20.65,
+   "fps": 48.4,
+   "p50": 16.1,
+   "p95": 47,
+   "p99": 109.6,
+   "max": 211.3,
+   "over33": 61,
+   "over50": 19,
+   "callsPerFrame": 69.5,
+   "trisPerFrame": 653462,
+   "pointsPerFrame": 9145,
+   "cpuTaskMsPerFrame": 28.9,
+   "cpuScriptMsPerFrame": 17.98,
+   "gcLayoutRecalc": {
+    "layouts": 100,
+    "styleRecalcs": 601
+   },
+   "heapMB": 79.4,
+   "geometries": 214,
+   "textures": 43,
+   "programs": 26,
+   "sceneObjects": 272,
+   "visibleObjects": 220,
+   "chunks": 44,
+   "tiles": 7,
+   "tileMB": 35,
+   "top": [
+    {
+     "fn": "(program)",
+     "pct": 32
+    },
+    {
+     "fn": "(idle)",
+     "pct": 16.5
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 4.9
+    },
+    {
+     "fn": "(garbage collector)",
+     "pct": 4.1
+    },
+    {
+     "fn": "createBiquadFilter",
+     "pct": 3.2
+    },
+    {
+     "fn": "updateMatrix:5:66888@three.js",
+     "pct": 2.9
+    },
+    {
+     "fn": "renderBufferDirect:5:391933@three.js",
+     "pct": 2.4
+    },
+    {
+     "fn": "stepEntities:5945:21@",
+     "pct": 2.4
+    },
+    {
+     "fn": "drawElements",
+     "pct": 2
+    },
+    {
+     "fn": "Dt:5:397781@three.js",
+     "pct": 2
+    },
+    {
+     "fn": "updateMatrixWorld:5:67001@three.js",
+     "pct": 1.8
+    },
+    {
+     "fn": "(anon):5:392021@three.js",
+     "pct": 1.7
+    },
+    {
+     "fn": "frame:7167:14@",
+     "pct": 1.5
+    },
+    {
+     "fn": "drawArrays",
+     "pct": 1.4
+    },
+    {
+     "fn": "applyMatrix4:5:20213@three.js",
+     "pct": 1.3
+    },
+    {
+     "fn": "chip:5910:13@",
+     "pct": 1.2
+    },
+    {
+     "fn": "getB:1227:13@",
+     "pct": 1.1
+    },
+    {
+     "fn": "copy:5:19158@three.js",
+     "pct": 1
+    },
+    {
+     "fn": "transaction",
+     "pct": 1
+    },
+    {
+     "fn": "breakBlock:5456:19@",
+     "pct": 0.9
+    },
+    {
+     "fn": "multiplyMatrices:5:53500@three.js",
+     "pct": 0.8
+    },
+    {
+     "fn": "moveAx:5728:15@",
+     "pct": 0.8
+    },
+    {
+     "fn": "stepXmas:2394:17@",
+     "pct": 0.7
+    },
+    {
+     "fn": "placeClouds:1146:20@",
+     "pct": 0.6
+    },
+    {
+     "fn": "uniformMatrix4fv",
+     "pct": 0.5
+    }
+   ]
+  },
+  "sv_mobs": {
+   "frames": 235,
+   "meanMs": 34.14,
+   "fps": 29.3,
+   "p50": 29,
+   "p95": 84.8,
+   "p99": 168.8,
+   "max": 351.9,
+   "over33": 90,
+   "over50": 35,
+   "callsPerFrame": 147,
+   "trisPerFrame": 653675,
+   "pointsPerFrame": 9145,
+   "cpuTaskMsPerFrame": 32.73,
+   "cpuScriptMsPerFrame": 25.54,
+   "gcLayoutRecalc": {
+    "layouts": 41,
+    "styleRecalcs": 249
+   },
+   "heapMB": 96.9,
+   "geometries": 266,
+   "textures": 43,
+   "programs": 27,
+   "sceneObjects": 502,
+   "visibleObjects": 450,
+   "chunks": 44,
+   "tiles": 7,
+   "tileMB": 35,
+   "top": [
+    {
+     "fn": "(idle)",
+     "pct": 20.4
+    },
+    {
+     "fn": "(program)",
+     "pct": 15.8
+    },
+    {
+     "fn": "getB:1227:13@",
+     "pct": 7.9
+    },
+    {
+     "fn": "stepMob:6135:16@",
+     "pct": 7
+    },
+    {
+     "fn": "updateMatrixWorld:5:67001@three.js",
+     "pct": 4.6
+    },
+    {
+     "fn": "multiplyMatrices:5:53500@three.js",
+     "pct": 4.5
+    },
+    {
+     "fn": "stepEntities:5945:21@",
+     "pct": 4
+    },
+    {
+     "fn": "createGain",
+     "pct": 2.3
+    },
+    {
+     "fn": "Dt:5:397781@three.js",
+     "pct": 2.2
+    },
+    {
+     "fn": "setFromEuler:5:14107@three.js",
+     "pct": 2.1
+    },
+    {
+     "fn": "updateMatrix:5:66888@three.js",
+     "pct": 1.9
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 1.8
+    },
+    {
+     "fn": "(garbage collector)",
+     "pct": 1.8
+    },
+    {
+     "fn": "refreshFogUniforms:5:378858@three.js",
+     "pct": 1.6
+    },
+    {
+     "fn": "compose:5:57028@three.js",
+     "pct": 1.3
+    },
+    {
+     "fn": "intersectsObject:5:123434@three.js",
+     "pct": 1.3
+    },
+    {
+     "fn": "fromWorkingColorSpace:5:26419@three.js",
+     "pct": 1.3
+    },
+    {
+     "fn": "zt:5:399663@three.js",
+     "pct": 1.2
+    },
+    {
+     "fn": "cellsOf:5730:16@",
+     "pct": 1.2
+    },
+    {
+     "fn": "findPath:6113:17@",
+     "pct": 1.2
+    },
+    {
+     "fn": "sort:5:319015@three.js",
+     "pct": 1
+    },
+    {
+     "fn": "loop:7356:13@",
+     "pct": 1
+    },
+    {
+     "fn": "lightAt:5412:16@",
+     "pct": 0.9
+    },
+    {
+     "fn": "loaded:5342:13@",
+     "pct": 0.8
+    },
+    {
+     "fn": "setFromMatrixPosition:5:24024@three.js",
+     "pct": 0.8
+    }
+   ]
+  },
+  "sv_particles": {
+   "frames": 358,
+   "meanMs": 16.82,
+   "fps": 59.4,
+   "p50": 12.9,
+   "p95": 41.5,
+   "p99": 85,
+   "max": 188.6,
+   "over33": 31,
+   "over50": 9,
+   "callsPerFrame": 66,
+   "trisPerFrame": 652020,
+   "pointsPerFrame": 9145,
+   "cpuTaskMsPerFrame": 22.9,
+   "cpuScriptMsPerFrame": 14.38,
+   "gcLayoutRecalc": {
+    "layouts": 81,
+    "styleRecalcs": 490
+   },
+   "heapMB": 82.3,
+   "geometries": 266,
+   "textures": 43,
+   "programs": 26,
+   "sceneObjects": 242,
+   "visibleObjects": 190,
+   "chunks": 44,
+   "tiles": 7,
+   "tileMB": 35,
+   "top": [
+    {
+     "fn": "(program)",
+     "pct": 38.4
+    },
+    {
+     "fn": "(idle)",
+     "pct": 8.2
+    },
+    {
+     "fn": "updateMatrixWorld:5:67001@three.js",
+     "pct": 5.4
+    },
+    {
+     "fn": "renderBufferDirect:5:391933@three.js",
+     "pct": 4.4
+    },
+    {
+     "fn": "zt:5:399663@three.js",
+     "pct": 3.8
+    },
+    {
+     "fn": "stepParticles:5924:22@",
+     "pct": 3.7
+    },
+    {
+     "fn": "bindTexture",
+     "pct": 3.3
+    },
+    {
+     "fn": "bindVertexArray",
+     "pct": 2.5
+    },
+    {
+     "fn": "bufferSubData",
+     "pct": 2.3
+    },
+    {
+     "fn": "Dt:5:397781@three.js",
+     "pct": 2.1
+    },
+    {
+     "fn": "(garbage collector)",
+     "pct": 1.8
+    },
+    {
+     "fn": "setMaterial:5:337017@three.js",
+     "pct": 1.8
+    },
+    {
+     "fn": "multiplyMatrices:5:53500@three.js",
+     "pct": 1.7
+    },
+    {
+     "fn": "blockEntityTick:7201:24@",
+     "pct": 1.6
+    },
+    {
+     "fn": "loop:7356:13@",
+     "pct": 1.5
+    },
+    {
+     "fn": "frame:2846:15@",
+     "pct": 1.4
+    },
+    {
+     "fn": "(anon):5:392021@three.js",
+     "pct": 1.3
+    },
+    {
+     "fn": "(anon):5:259137@three.js",
+     "pct": 1.1
+    },
+    {
+     "fn": "requestAnimationFrame",
+     "pct": 0.9
+    },
+    {
+     "fn": "sort:5:319015@three.js",
+     "pct": 0.9
+    },
+    {
+     "fn": "applySky:5571:17@",
+     "pct": 0.8
+    },
+    {
+     "fn": "writeWorld:5623:25@",
+     "pct": 0.8
+    },
+    {
+     "fn": "drawElements",
+     "pct": 0.7
+    },
+    {
+     "fn": "getB:1227:13@",
+     "pct": 0.7
+    },
+    {
+     "fn": "frame:7167:14@",
+     "pct": 0.7
+    }
+   ]
+  }
+ },
+ "viewerFill": {
+  "sec": 94.3,
+  "chunks": 66
+ },
+ "survivalReadySec": 10.3,
+ "survivalFill": {
+  "sec": 120.2,
+  "chunks": 0,
+  "sinceClickSec": 130.5
+ },
+ "afterSurvivalStart": {
+  "heapMB": 31.2,
+  "geometries": 129,
+  "textures": 43,
+  "programs": 24,
+  "sceneObjects": 141,
+  "visibleObjects": 76,
+  "chunks": 0,
+  "tiles": 3,
+  "tileMB": 15
+ },
+ "explore": [
+  {
+   "step": 0,
+   "heapMB": 79.8,
+   "geometries": 266,
+   "textures": 43,
+   "programs": 26,
+   "sceneObjects": 242,
+   "visibleObjects": 190,
+   "chunks": 44,
+   "tiles": 7,
+   "tileMB": 35
+  },
+  {
+   "step": 1,
+   "heapMB": 22.4,
+   "geometries": 189,
+   "textures": 43,
+   "programs": 26,
+   "sceneObjects": 147,
+   "visibleObjects": 82,
+   "chunks": 0,
+   "tiles": 1,
+   "tileMB": 5
+  },
+  {
+   "step": 2,
+   "heapMB": 42.4,
+   "geometries": 189,
+   "textures": 43,
+   "programs": 26,
+   "sceneObjects": 153,
+   "visibleObjects": 89,
+   "chunks": 0,
+   "tiles": 5,
+   "tileMB": 25
+  }
+ ],
+ "errors": []
+}

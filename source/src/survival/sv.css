@@ -1,0 +1,190 @@
+/* ---------- survival / creative layer (src/survival/sv.css) ---------- */
+#intro #launch #svNew{height:calc(var(--u)*1.84);font-size:calc(var(--u)*.92);color:#ffd0c8}
+#intro #launch #svNew[hidden]{display:none}
+#svHud,#svScreen,#svPause,#svDeath,#svLoading,#svClickMsg,#svHurt,#svFx{display:none}
+body.sv #svHud{display:block}
+/* the viewer's own HUD, toolbar and venue prompt step aside in Survival and Creative */
+body.sv #bar,body.sv #cross,body.sv #tools,body.sv #playPrompt,body.sv #pos,body.sv #bearing,body.sv #tbtn{display:none!important}
+body.sv #hud{top:auto;bottom:12px;left:12px;font-size:12px;padding:5px 9px;opacity:.85}
+body.sv #hud b{font-size:12px}
+body.sv.clean #svHud{display:none}
+:root{--s:max(36px,calc(var(--g)*18));--mc1:#c6c6c6;--mc2:#8b8b8b;--mcd:#373737;--mcl:#fff}
+#svHud{position:fixed;inset:0;pointer-events:none;font:600 14px/1.3 Archivo,system-ui,sans-serif;color:#fff}
+/* The HUD sits on a pixel grid: --g screen pixels per HUD pixel (set by guiScale in sv_ui.js). Sizes below are in HUD pixels
+   (the hotbar is 182 x 22), the art is drawn on canvases (hudArt) and scaled without smoothing, text uses the pixel font. */
+:root{--g:2px}
+#svHud{--px:Px,"Pixelify Sans",Archivo,system-ui,sans-serif}
+#svCross{position:fixed;left:50%;top:50%;width:calc(var(--g)*9);height:calc(var(--g)*9);transform:translate(-50%,-50%);mix-blend-mode:difference}
+#svCross:before,#svCross:after{content:"";position:absolute;background:#fff}
+#svCross:before{left:calc(var(--g)*4);top:0;width:var(--g);height:100%}#svCross:after{top:calc(var(--g)*4);left:0;height:var(--g);width:100%}
+#svCool{position:fixed;left:50%;top:50%;margin:calc(var(--g)*6) 0 0 calc(var(--g)*-8);width:calc(var(--g)*16);height:calc(var(--g)*4);background:var(--i-cb) 0 0/100% 100%;image-rendering:pixelated}
+#svCool i{display:block;height:100%;width:0;background:var(--i-cf) 0 0/calc(var(--g)*16) 100%;image-rendering:pixelated}
+#svReady{position:fixed;left:50%;top:50%;margin:calc(var(--g)*6) 0 0 calc(var(--g)*-5.5);width:calc(var(--g)*11);height:calc(var(--g)*11);background:var(--i-rd) 0 0/100% 100%;image-rendering:pixelated}
+#svCool[hidden],#svReady[hidden],#svCoolH[hidden]{display:none}
+#svTarget{position:fixed;left:50%;top:10px;transform:translateX(-50%);background:rgba(0,0,0,.45);padding:3px 10px;font:400 15px var(--px);white-space:nowrap;text-shadow:1px 1px 0 #222}
+#svTarget:empty,#svTool:empty{display:none}
+#svTool{position:fixed;left:50%;top:40px;transform:translateX(-50%);background:rgba(0,0,0,.45);padding:3px 10px;font:400 14px var(--px)}
+#svTool .cmp{display:inline-block;color:#ff5b4a}
+#svDebug{position:fixed;left:8px;top:8px;margin:0;background:rgba(0,0,0,.5);padding:6px 9px;font:12px/1.35 ui-monospace,Consolas,monospace;white-space:pre}
+#svEffects{position:fixed;right:10px;top:10px;display:grid;gap:4px}
+#svEffects div{display:grid;grid-template-columns:14px auto;column-gap:7px;background:rgba(20,20,20,.7);border:2px solid #666;padding:3px 8px;font:400 13px var(--px)}
+#svEffects i{grid-row:span 2;width:14px;height:14px;align-self:center;background:var(--c);box-shadow:inset -2px -2px 0 rgba(0,0,0,.35),inset 2px 2px 0 rgba(255,255,255,.3)}
+#svEffects small{color:#ccc}
+#svChat{position:fixed;left:10px;bottom:calc(var(--g)*60);width:min(460px,60vw);display:flex;flex-direction:column;gap:1px}
+#svChat div{background:rgba(0,0,0,.5);padding:2px 6px;font:400 15px var(--px);text-shadow:2px 2px 0 #3f3f3f;transition:opacity 2s}
+#svChat div.old{opacity:0}
+#svNote{position:fixed;left:50%;bottom:calc(var(--g)*72);transform:translateX(-50%);padding:4px 10px;opacity:0;transition:opacity .3s;max-width:80vw;text-align:center;font:400 calc(var(--g)*8) var(--px);text-shadow:var(--g) var(--g) 0 #3f3f3f}
+#svNote.on{opacity:1}
+/* bottom HUD: a 182 x 60 box; hotbar at the bottom, the experience bar above it, hearts and hunger above that */
+#svBottom{position:fixed;left:50%;bottom:0;transform:translateX(-50%);width:calc(var(--g)*182);height:calc(var(--g)*64)}
+#svItemName{position:absolute;left:-50%;right:-50%;bottom:calc(var(--g)*49);text-align:center;font:400 calc(var(--g)*8)/1 var(--px);text-shadow:var(--g) var(--g) 0 #3f3f3f;transition:opacity .2s;white-space:nowrap}
+#svStats{position:absolute;left:0;right:0;bottom:calc(var(--g)*30);height:calc(var(--g)*19)}
+#svStats .l,#svStats .r{position:absolute;bottom:0;display:flex;flex-direction:column;gap:calc(var(--g)*1)}
+#svStats .l{left:0}#svStats .r{right:0;align-items:flex-end}
+.ic{display:flex;gap:0;height:calc(var(--g)*9)}
+.ic[hidden]{display:none}
+.ic i{display:block;width:calc(var(--g)*9);height:calc(var(--g)*9);margin-right:calc(var(--g)*-1);background:no-repeat center/100% 100%;image-rendering:pixelated}
+#svFood i{margin:0 0 0 calc(var(--g)*-1)}
+.ic i[hidden]{visibility:hidden;display:block}
+#svFood{flex-direction:row-reverse}
+#svAbs:not(:has(i:not([hidden]))){display:none}
+#svHearts.low i{animation:svWob .3s steps(2) infinite}#svHearts.low i:nth-child(3n){animation-delay:-.1s}#svHearts.low i:nth-child(3n+1){animation-delay:-.2s}
+#svHearts.blink i{filter:brightness(1.9) contrast(1.2)}
+#svFood.shake i:nth-child(odd){animation:svWob .25s steps(2) infinite}
+@keyframes svWob{0%,100%{transform:translateY(0)}50%{transform:translateY(calc(var(--g)*-1))}}
+#svXp{position:absolute;left:0;bottom:calc(var(--g)*24);width:100%;height:calc(var(--g)*5);background:var(--i-xpb) 0 0/100% 100%;image-rendering:pixelated}
+#svXpFill{height:100%;width:0;background:var(--i-xpf) 0 0/calc(var(--g)*182) 100%;image-rendering:pixelated}
+#svLvl{position:absolute;left:50%;bottom:calc(var(--g)*2);transform:translateX(-50%);color:#80ff20;font:400 calc(var(--g)*9)/1 var(--px);
+  text-shadow:var(--g) 0 0 #000,calc(var(--g)*-1) 0 0 #000,0 var(--g) 0 #000,0 calc(var(--g)*-1) 0 #000}
+body.svCreative #svStats,body.svCreative #svXp{visibility:hidden}
+#svHotWrap{position:absolute;left:0;bottom:0;width:calc(var(--g)*182);height:calc(var(--g)*22)}
+#svHot{position:absolute;inset:0;display:grid;grid-template-columns:repeat(9,calc(var(--g)*20));padding:var(--g);background:var(--i-hot) 0 0/100% 100%;image-rendering:pixelated;pointer-events:auto}
+#svHot .svSlot{width:calc(var(--g)*20);height:calc(var(--g)*20);background:none;border:0;position:relative}
+#svHot .svSlot img{inset:calc(var(--g)*2);width:calc(var(--g)*16);height:calc(var(--g)*16)}
+#svHot .svSlot b{right:var(--g);bottom:0;font:400 calc(var(--g)*8)/1 var(--px);text-shadow:var(--g) var(--g) 0 #3f3f3f}
+#svHot .svSlot u{left:calc(var(--g)*3);right:auto;width:calc(var(--g)*13);bottom:calc(var(--g)*3);height:calc(var(--g)*2)}
+#svHot .svSlot u s{height:var(--g)}
+#svHot .svSlot.on:after{content:"";position:absolute;left:calc(var(--g)*-2);top:calc(var(--g)*-2);width:calc(var(--g)*24);height:calc(var(--g)*24);background:var(--i-sel) 0 0/100% 100%;image-rendering:pixelated;z-index:1}
+#svOff{position:absolute;left:calc(var(--g)*-29);bottom:0;width:calc(var(--g)*22);height:calc(var(--g)*22);background:var(--i-hot) 0 0/calc(var(--g)*182) 100%;border:0;image-rendering:pixelated}
+#svOff img{inset:calc(var(--g)*3);width:calc(var(--g)*16);height:calc(var(--g)*16)}
+#svOff b{font:400 calc(var(--g)*8)/1 var(--px);text-shadow:var(--g) var(--g) 0 #3f3f3f}
+#svCoolH{position:absolute;right:calc(var(--g)*-27);bottom:calc(var(--g)*2);width:calc(var(--g)*18);height:calc(var(--g)*18);background:var(--i-hb) 0 0/100% 100%;image-rendering:pixelated}
+#svCoolH i{position:absolute;left:0;right:0;bottom:0;height:0;background:var(--i-hf) 0 100%/calc(var(--g)*18) calc(var(--g)*18);image-rendering:pixelated}
+/* ---------- slots, shared by the HUD and every screen ---------- */
+.svSlot{position:relative;width:var(--s);height:var(--s);background:var(--mc2);border:2px solid;border-color:var(--mcd) var(--mcl) var(--mcl) var(--mcd);box-sizing:border-box}
+.svSlot img{position:absolute;inset:3px;width:calc(100% - 6px);height:calc(100% - 6px);image-rendering:pixelated;pointer-events:none}
+.svSlot b{position:absolute;right:1px;bottom:0;font:400 max(13px,calc(var(--g)*8))/1 Px,Archivo,sans-serif;color:#fff;text-shadow:max(1px,var(--g)) max(1px,var(--g)) 0 #3f3f3f;pointer-events:none}
+.svSlot u{position:absolute;left:4px;right:4px;bottom:3px;height:3px;background:#000;pointer-events:none}
+.svSlot u s{display:block;height:2px}
+.svSlot em{position:absolute;left:2px;top:0;font-style:normal;font-size:11px;color:#ffd34d}
+.svSlot.gl img{filter:drop-shadow(0 0 2px #c58cff) saturate(1.3);animation:svGlint 2.4s linear infinite}
+@keyframes svGlint{0%,100%{filter:drop-shadow(0 0 1px #a070ff) brightness(1)}50%{filter:drop-shadow(0 0 4px #d6a8ff) brightness(1.25)}}
+.svSlot.ph:after{content:attr(data-ph);position:absolute;inset:0;display:grid;place-items:center;font:600 9px/1 Archivo,sans-serif;color:rgba(55,55,55,.55);text-transform:uppercase;letter-spacing:.02em}
+.svSlot.dr{background:#a9a9a9}
+.svSlot.no img{opacity:.45}
+.svSlot.out,.svGrid.big .svSlot{width:calc(var(--s) + 12px);height:calc(var(--s) + 12px)}
+#svScreen .svSlot:hover:before{content:"";position:absolute;inset:0;background:rgba(255,255,255,.45);z-index:2;pointer-events:none}
+#svCursor{position:fixed;z-index:60;pointer-events:none;transform:translate(-50%,-50%);background:none;border:0}
+#svCursor[hidden]{display:none}
+#svTip{position:fixed;z-index:61;pointer-events:none;background:rgba(16,0,16,.94);border:2px solid #2b0d5e;outline:1px solid #100010;padding:5px 8px;max-width:300px;font:600 13px/1.35 Archivo,sans-serif;color:#fff}
+#svTip[hidden]{display:none}
+#svTip b{display:block}#svTip b.en{color:#7ff}#svTip b.it{font-style:italic}
+#svTip span{display:block;font-size:12px;color:#aaa}
+#svTip .ench{color:#a8a8a8}#svTip .eff{color:#5a7cff}#svTip .g{color:#5f5}#svTip .d{color:#ddd}#svTip .u{color:#9ab}
+/* ---------- screens ---------- */
+#svScreen.show{display:grid;place-items:center;position:fixed;inset:0;z-index:50;background:rgba(0,0,0,.42)}
+.svWin{background:var(--mc1);color:#3f3f3f;border:3px solid;border-color:#fff #555 #555 #fff;border-radius:4px;padding:10px 12px 12px;box-shadow:0 0 0 2px #000,0 10px 40px rgba(0,0,0,.5);max-height:calc(100vh - 20px);overflow:auto;display:flex;flex-direction:column;gap:6px;font:600 14px/1.3 Archivo,sans-serif}
+.svWin header{display:flex;justify-content:space-between;align-items:center}
+.svWin h3{margin:0;font:800 15px Archivo,sans-serif;color:#3f3f3f}
+.svWin h4{margin:6px 0 2px;font:700 13px Archivo,sans-serif;color:#3f3f3f}
+.svWin .x{background:none;border:0;font-size:22px;line-height:1;color:#555;padding:0 4px}
+.svWin .x:hover{color:#000}
+.svBody{display:flex;flex-direction:column;gap:6px}
+.svGrid{display:grid;gap:0;width:max-content}
+.svGrid.c3{margin:0 auto}
+.gap{height:8px}
+.svCraft{display:flex;align-items:center;gap:12px}
+.svCraft .arrow{font-size:28px;color:#8b8b8b}
+.svTop{display:flex;gap:10px;align-items:flex-start}
+#svDoll{position:static;inset:auto;display:block;background:#000;border:2px solid;border-color:var(--mcd) var(--mcl) var(--mcl) var(--mcd);image-rendering:pixelated;width:96px;height:140px}
+.svTop .col{display:flex;flex-direction:column;gap:4px}
+.svHead{font:700 13px Archivo,sans-serif}
+.offw{display:flex;align-items:center;gap:6px;font-size:11px}
+.svFurn{display:flex;align-items:center;gap:16px;justify-content:center}
+.svFurn>div:first-child{display:flex;flex-direction:column;align-items:center;gap:4px}
+.flame{width:22px;height:22px;background:linear-gradient(to top,#ff8a1c calc(var(--p,0)*100%),#8b8b8b 0);clip-path:polygon(50% 0,80% 35%,100% 70%,75% 100%,25% 100%,0 70%,20% 35%)}
+.prog{width:44px;height:16px;background:linear-gradient(to right,#fff calc(var(--p,0)*100%),#8b8b8b 0);clip-path:polygon(0 30%,65% 30%,65% 0,100% 50%,65% 100%,65% 70%,0 70%)}
+.prog.down{width:16px;height:40px;background:linear-gradient(to bottom,#fff calc(var(--p,0)*100%),#8b8b8b 0);clip-path:polygon(30% 0,70% 0,70% 65%,100% 65%,50% 100%,0 65%,30% 65%)}
+.svBrew{display:grid;grid-template-columns:auto auto;gap:6px 16px;justify-items:center;align-items:center}
+.svBrew .prog{grid-column:1/3}.svBrew>.svGrid:nth-of-type(3){grid-column:1/3}.svBrew small{grid-column:1/3;font-size:12px}
+.svEnch{display:flex;gap:12px;align-items:flex-start}
+#svOffers{display:grid;gap:4px;width:260px}
+#svOffers button{display:grid;grid-template-columns:32px 1fr;text-align:left;background:#8b8b8b;border:2px solid;border-color:#bbb #444 #444 #bbb;color:#fff;padding:3px 6px;min-height:44px;font:600 12px Archivo,sans-serif}
+#svOffers button b{grid-row:span 2;align-self:center;color:#80ff20;font-size:16px;text-shadow:1px 1px 0 #000}
+#svOffers button small{color:#e0e0e0;font-size:11px}
+#svOffers button.no{opacity:.55}
+#svOffers button:disabled{background:#6b6b6b}
+#svOffers button:not(:disabled):not(.no):hover{background:#9c8fd0}
+#svCost{font-size:13px;color:#2a7a1a;min-height:18px}#svCost.bad{color:#c22}
+#svName{font:600 14px Archivo,sans-serif;padding:5px 8px;border:2px solid #333;background:#000;color:#fff;user-select:text;-webkit-user-select:text}
+#svCuts{display:grid;grid-template-columns:repeat(4,var(--s));max-height:calc(var(--s)*3);overflow:auto;background:#8b8b8b;min-width:calc(var(--s)*4)}
+#svCuts p{grid-column:1/-1;margin:6px;font-size:12px;color:#eee}
+#svCuts .svSlot.on{background:#7a9e6a}
+.hint{margin:0;font-size:12px;color:#555;max-width:380px}
+.svTabs{display:flex;flex-wrap:wrap;gap:3px}
+.svTabs button{background:#a0a0a0;border:2px solid;border-color:#ddd #555 #555 #ddd;padding:3px 8px;font:700 12px Archivo,sans-serif;color:#333}
+.svTabs button.on{background:#e8e8e8}
+#svSearch{font:600 14px Archivo,sans-serif;padding:5px 8px;border:2px solid #333;background:#fff;color:#222;user-select:text;-webkit-user-select:text}
+#svPal{display:grid;grid-template-columns:repeat(9,var(--s));height:calc(var(--s)*5);overflow-y:auto;overflow-x:hidden;width:calc(var(--s)*9 + 16px);background:#8b8b8b}
+.svHotRow{display:flex;gap:12px;align-items:center}
+.trash{display:flex;flex-direction:column;align-items:center;font-size:11px}
+.trash .svSlot{background:#9c5b5b}
+.svBook{background:#b0a89a;border:2px solid #6d6457;padding:6px;margin-bottom:4px}
+.svBook .bh{display:flex;gap:8px;align-items:center;margin-bottom:4px;font-size:12px}
+#svBookQ{flex:1;font:600 13px Archivo,sans-serif;padding:3px 6px;border:2px solid #333;user-select:text;-webkit-user-select:text}
+#svBookL{display:grid;grid-template-columns:repeat(9,var(--s));max-height:calc(var(--s)*3);overflow:auto;width:calc(var(--s)*9 + 16px)}
+#svBookL p{grid-column:1/-1;margin:4px;font-size:12px}
+.svSign{display:grid;gap:3px;background:#b08d57;padding:10px;border:3px solid #6b4f2a}
+.svSign input{font:700 18px Archivo,sans-serif;text-align:center;background:transparent;border:0;border-bottom:1px dashed rgba(0,0,0,.3);color:#1b140c;width:260px;user-select:text;-webkit-user-select:text}
+#svSignDone{align-self:center;padding:6px 20px;font-weight:700}
+/* ---------- menus: pause, death, loading ---------- */
+#svPause.show,#svDeath.show,#svLoading.show{display:grid;place-items:center;position:fixed;inset:0;z-index:55;background:rgba(0,0,0,.55)}
+.svMenu>div{display:flex;flex-direction:column;gap:8px;align-items:stretch;width:min(420px,92vw);max-height:calc(100vh - 30px);overflow:auto;text-align:center;color:#fff}
+.svMenu h2{margin:0 0 8px;font:800 28px Archivo,sans-serif;text-shadow:0 3px 0 #000}
+.svMenu button{background:#6f6f6f;border:2px solid;border-color:#aaa #2b2b2b #2b2b2b #aaa;color:#fff;font:700 15px Archivo,sans-serif;padding:9px;text-shadow:1px 1px 0 #333}
+.svMenu button:hover{background:#7f8fb8}
+.svMenu button.primary{background:#3f8f3a}
+.svMenu .hint{color:#ccc;font-size:12px;margin-top:6px;max-width:none}
+#svDeath.show{background:rgba(120,0,0,.55)}
+#svDeathMsg{font-size:17px;margin:0}#svDeathScore{margin:0 0 10px;color:#ffe066}
+.svForm{display:grid;gap:8px;text-align:left;background:rgba(0,0,0,.35);padding:10px;border-radius:4px}
+.svForm label{display:grid;grid-template-columns:1fr 1.2fr 46px;align-items:center;gap:8px;font-size:13px}
+.svForm label:has(select){grid-template-columns:1fr 1.25fr}
+.svForm label.ck{display:flex;gap:8px}
+.svForm select{font:600 13px Archivo,sans-serif;padding:4px;background:#222;color:#fff;border:1px solid #666}
+.svForm output{font-size:12px;color:#ddd;text-align:right}
+.svBinds{display:grid;grid-template-columns:1fr 160px;gap:4px 10px;align-items:center;text-align:left;font-size:13px}
+.svBinds button{padding:5px}
+#svClickMsg{position:fixed;left:50%;top:58%;transform:translateX(-50%);z-index:20;background:rgba(0,0,0,.6);color:#fff;border:2px solid #fff;padding:10px 22px;font:700 16px Archivo,sans-serif}
+body.sv.svClick #svClickMsg{display:block}
+/* ---------- screen effects ---------- */
+body.sv #svHurt,body.sv #svFx{display:block;position:fixed;inset:0;pointer-events:none}
+#svHurt{background:radial-gradient(ellipse at center,transparent 45%,rgba(200,0,0,.55));opacity:0;transition:opacity .25s}
+#svHurt.on{opacity:1;transition:none}
+#svFx{opacity:0;transition:opacity .3s}
+body.svUnder #svFx{opacity:1;background:radial-gradient(ellipse at center,rgba(20,60,140,.12) 30%,rgba(5,20,60,.6))}
+body.svBurn #svFx{opacity:1;background:linear-gradient(to top,rgba(255,110,0,.55),rgba(255,180,0,.15) 35%,transparent 60%)}
+/* ---------- touch ---------- */
+#svTouch{display:none}
+body.sv.touch #svTouch{display:grid;position:fixed;right:16px;bottom:120px;gap:10px;pointer-events:auto}
+#svTouch button{width:66px;height:66px;border-radius:50%;background:rgba(14,28,44,.6);border:2px solid rgba(255,255,255,.4);font-weight:800;color:#fff}
+body.sv.touch #svBottom{--s:34px}
+@media (max-height:620px){:root{--s:34px}}
+
+/* inventory screens: the pixel font, a bevelled light-grey panel with a black rim, sunken slots */
+.svWin{font-family:Px,Archivo,sans-serif;font-weight:400;border-radius:0;border:var(--g) solid;border-color:#fff #555 #555 #fff;box-shadow:0 0 0 var(--g) #000,0 10px 40px rgba(0,0,0,.5)}
+.svWin h3,.svWin h4,.svHead{font-family:Px,Archivo,sans-serif;font-weight:400;color:#3f3f3f;font-size:max(15px,calc(var(--g)*8))}
+.svSlot{border-width:max(1px,var(--g))}
+#svTip{font:400 max(14px,calc(var(--g)*7.5))/1.3 Px,Archivo,sans-serif;background:rgba(16,0,16,.94);border:max(2px,var(--g)) solid #28066a;outline:max(1px,var(--g)) solid #100010}
+.svMenu h2,.svMenu button{font-family:Px,Archivo,sans-serif;font-weight:400}
+.svMenu button{border-width:max(2px,var(--g))}

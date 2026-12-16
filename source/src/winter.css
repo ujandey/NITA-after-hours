@@ -1,0 +1,7 @@
+/* ---- Snow Park ---- */
+:is(#snowHud)[hidden]{display:none!important}
+#snowHud{position:fixed;left:16px;bottom:96px;z-index:6;display:flex;align-items:center;gap:10px;background:#0d1a2be6;border:2px solid #9fd3ff66;border-radius:10px;padding:8px 12px;color:#e9f5ff;font:13px "Segoe UI",Arial,sans-serif}
+#snowHud b{font:700 14px Px,sans-serif;color:#bfe6ff}#snowHud em{font-style:normal;color:#ffd96b}#snowHud button{display:none;background:#2f7fc9;border:0;color:#fff;border-radius:8px;padding:8px 12px;font:700 13px "Segoe UI",sans-serif}
+@media(pointer:coarse){#snowHud span{display:none}#snowHud button{display:block}#snowHud{bottom:170px}}
+#snowSplat{position:fixed;inset:0;pointer-events:none;z-index:30;opacity:0;background:radial-gradient(circle at 38% 42%,#fff 0 9%,#ffffffcc 12%,transparent 22%),radial-gradient(circle at 63% 58%,#fff 0 6%,#ffffffbb 9%,transparent 16%),radial-gradient(circle at 50% 30%,#ffffffd0 0 4%,transparent 10%)}
+#snowSplat.on{animation:snowSplat 1.8s ease-out}@keyframes snowSplat{0%{opacity:1}60%{opacity:.85}100%{opacity:0}}
